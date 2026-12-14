@@ -1,0 +1,274 @@
+/* ================================================================================*/
+/* BEGIN - STYLE TANGGAL DAN JAM CUSTOM                                            */
+/* ================================================================================*/
+
+/* ================================================================================
+   🏠 BAGIAN 1: Rumah Utama (Bisa Melar Menghabiskan Ruang Kiri)
+   ================================================================================ */
+.unified-datetime-picker {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-grow: 1 !important;
+  background: rgba(15, 23, 42, 0.72) !important; /* Gelap seragam dengan Type Semen */
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+}
+
+/* ================================================================================
+   📅 BAGIAN 1: Input Tanggal (Baku / Tidak Bisa Melar)
+   ================================================================================ */
+.text-date {
+  width: 115px !important;
+  flex-shrink: 0 !important;
+  padding: 10px 12px !important;
+  color: #f8fafc !important;
+  border: none !important;
+  background: transparent !important;
+  outline: none !important;
+}
+
+/* ================================================================================
+   🕒 BAGIAN 2: Input Jam (Bisa Melar & Rapat Kiri)
+   ================================================================================ */
+.text-time { width: 100% !important; padding-left: 6px; }
+.text-time2 { width: 100% !important; padding-left: 6px; }
+.text-time, .text-time2 {
+    font-size: 14px !important;
+    flex-grow: 1 !important;            /* BISA MELAR: Mengambil seluruh sisa ruang yang ada di rumahnya */
+    text-align: left !important;        /* RAPAT KIRI: Menempel erat setelah kotak tanggal (Bagian 1) */
+    border: none !important;            /* Hapus border bawaan */
+    background: transparent !important;
+}
+
+/* ================================================================================
+   BAGIAN 3: Elemen Khusus Depart Estimasi (Rata Tengah & Proporsional)
+   ================================================================================ */
+.text-time3 {
+    margin-right: auto;
+    width: 70%;
+    text-align: center !important;      /* PASTI TENGAH: Teks & placeholder langsung simetris */
+    padding-left: 0px;                  /* Pastikan tidak ada dorongan dari kiri */
+    padding-right: 0px;                 /* Pastikan tidak ada dorongan dari kanan */
+    /* Tampilan visual kotak */
+    font-size: 16px;
+    background: #4d4d4d; /* Input box semi transparan */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;                /* Kursor tanda readonly/blokir */
+}
+
+/* ================================================================================
+   BAGIAN 4: Elemen Khusus Balance (Selisih Waktu Rata Tengah)
+   ================================================================================ */
+.text-time4 {
+    width: 120px !important;
+    min-width: 120px !important;
+    text-align: center;
+    align-items: center !important;
+    padding-left: 0px;                  /* Pastikan tidak ada dorongan dari kiri */
+    padding-right: 0px;                 /* Pastikan tidak ada dorongan dari kanan */
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    background: #4d4d4d; /* Input box semi transparan */
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+}
+
+/* Gabungkan langsung tanpa spasi (.text-time4.balance-xxx) agar kastanya menang mutlak */
+/* 1. Warna Pas ◆ (Hijau) */
+.text-time4.balance-pas {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    border: 1px solid #468432 !important;
+}
+
+/* 2. Warna Kurang/Lebih Cepat ▼ (Kuning) */
+.text-time4.balance-cepat {
+    color: #ff0000 !important;
+    background-color: #ffff00 !important;
+    border: 1px solid #cccccc !important;
+}
+
+/* 3. Warna Lebih/Terlambat ▲ (Merah) */
+.text-time4.balance-lambat {
+    color: #285A48 !important;
+    background-color: #EEFABD !important;
+    border: 1px solid #cccccc !important;
+}
+
+/* ================================================================================
+   🧲 KUNCIAN VERSI STABIL: Rapat, Ramping, dan Mepet Kanan
+   ================================================================================ */
+.right-picker-group-transparent {
+    display: flex !important;           /* HIDUPKAN KEMBALI: Agar magnet kanan bekerja */
+    align-items: center !important;
+    justify-content: flex-end !important; /* PAKSA: Semua ikon mentok ke kanan */
+    align-self: stretch !important;
+
+    /* KUNCI UKURAN: Buat selebar 50px saja agar pas menjepit kedua ikon tanpa sisa ruang */
+    width: 50px !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;       /* MAGNET: Menendang seluruh wadah menempel pojok kanan */
+    background: transparent !important; /* Buat wadah gedenya bening murni */
+}
+
+/* Hilangkan semua border input bawaan di dalam kotak */
+.unified-datetime-picker input.form-control-custom {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: #ffffff;
+}
+
+/* 3. Container Icon Transparan murni di ujung kanan (Balikkan ke 70px tetap) */
+.right-picker-group-transparent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px !important;             /* Ukuran pasti untuk 2 tombol ikon */
+    background: #e2e8f0;
+    margin-left: auto;                  /* Magnet penendang ke kanan */
+}
+
+.right-picker-group-transparent i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px !important;
+    height: 32px;
+    border-radius: 4px;
+    color: #b6b6b6;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+/* Hover saat cursor di atas icon */
+.right-picker-group-transparent i:hover {
+    background-color: #38bdf8;
+    color: #ffffff;
+}
+
+/* ================================================================================*/
+/* BEGIN - STYLE TANGGAL DAN JAM CUSTOM (FIXED ANTI-GEPENG 100%)                     */
+/* ================================================================================*/
+
+/* 1. Memperbesar container utama agar 7 kolom hari muat dengan lega */
+.flatpickr-calendar {
+    font-size: 13px !important;         /* Dinaikkan sedikit agar lebih tegas dibaca */
+    width: 315px !important;            /* Ukuran ideal penampung kalender */
+    box-sizing: border-box !important;
+    background: #37383f !important;
+    border: 1px solid #49494e !important;
+    z-index: 999999 !important;
+}
+
+/* 2. Menyesuaikan area baris tanggal agar sinkron dengan container utama */
+.flatpickr-days {
+    width: 315px !important;
+}
+
+.flatpickr-day:hover {
+    background: #38bdf8 !important;
+    color: #000000 !important;
+}
+
+/* 3. PERBAIKAN UTAMA: Mengembalikan proporsi kotak angka tanggal (Anti-Gepeng) */
+.flatpickr-day {
+    display: inline-block !important;
+    max-width: 40px !important;         /* DIUBAH: Dari 15px naik ke 40px agar bulat proporsional */
+    width: 40px !important;             /* Mengunci lebar kotak tanggal */
+    height: 38px !important;            /* Menyeimbangkan tinggi kotak tanggal */
+    line-height: 38px !important;       /* Menjaga posisi angka tepat di tengah-tengah kotak */
+    margin: 2px 1px !important;         /* Memberi jarak manis antar angka */
+    box-sizing: border-box !important;
+    color: #e2e8f0 !important;
+}
+
+/* Style the "Today" cell indicator */
+.flatpickr-day.today {
+    border-color: #38bdf8;
+}
+
+.flatpickr-months .flatpickr-month,
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    color: #ffffff;
+    fill: #ffffff; /* Color for the arrow icons */
+}
+
+/* TANGGAL DARI BULAN SEBELUM/SESUDAHNYA */
+/* Menyamarkan tanggal yang bukan bagian dari bulan aktif saat ini */
+.flatpickr-day.prevMonthDay,
+.flatpickr-day.nextMonthDay {
+    color: #666666 !important;          /* Warna teks abu-abu pudar */
+}
+
+/* Mengamankan baris nama hari (Sun, Mon, Tue, dst) agar tidak ikut terpotong */
+.flatpickr-weekdays {
+    width: 315px !important;
+}
+.flatpickr-weekday {
+    max-width: 45px !important;
+    flex: 1 !important;
+}
+
+/* Style the week day labels (Mon, Tue, etc.) */
+span.flatpickr-weekday {
+    color: #a7ff6dde;
+    font-style: normal;
+}
+
+/* 1. Memaksa area waktu berkumpul di tengah */
+/* Membatasi lebar total pop-up waktu agar tidak selebar form input */
+.flatpickr-calendar.hasTime.noCalendar {
+    width: 150px !important;            /* Memaksa box utama kalender waktu mengecil */
+}
+
+/* 1. MEMASTIKAN TEKS ANGKA JAM TETAP PUTIH SAAT PANAH DI-HOVER */
+.flatpickr-time .numInputWrapper:hover input {
+    color: #ffffff !important;
+}
+
+/* 2. MENGATUR TAMPILAN TOMBOL PANAH (SPIN BUTTON) AGAR LEBIH RAPI */
+/* Mengubah warna latar belakang kotak panah saat disorot */
+.flatpickr-time .arrowUp:hover,
+.flatpickr-time .arrowDown:hover {
+    background-color: #3b82f6 !important; /* Warna biru modern */
+}
+
+.flatpickr-time .arrowUp,
+.flatpickr-time .arrowDown {
+    background-color: #979797 !important; /* Warna abu modern */
+}
+
+/* Memastikan segitiga kecil di dalam panah berwarna putih terang */
+.flatpickr-time .arrowUp:hover::after {
+    border-bottom-color: #ffffff !important;
+}
+
+.flatpickr-time .arrowDown:hover::after {
+    border-top-color: #ffffff !important;
+}
+
+/* Mengubah warna titik dua (:) pemisah waktu */
+.flatpickr-time .flatpickr-time-separator {
+    color: #ffffff;
+}
+
+/* Menambahkan latar belakang pada input jam agar kontras */
+.flatpickr-time input {
+    background: #37383f !important;     /* Warna gelap sesuai tema */
+    color: #ffffff !important;          /* Warna teks angka utama */
+}
+
+/* Mengatur container jam mengikuti lengkungan dan tanpa garis atas ganda */
+.flatpickr-time {
+    overflow: hidden !important;
+    border-top: none !important;        /* Menghapus garis ganda bagian dalam */
+}
+/* ================================================================================ */
+/* END - STYLE TANGGAL DAN JAM CUSTOM                                               */
+/* ================================================================================ */

@@ -1,0 +1,443 @@
+/* ==========================================================================
+   FILE 2: COMPONENTS.CSS — LOGIN OVERLAY, MODAL INPUT & PESAN MELAYANG v9.7
+   ========================================================================== */
+
+/* --- 1. WINDOW / OVERLAY LOGIN --- */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+.login-overlay.hidden { display: none !important; }
+
+.login-card {
+  background: #ffffff;
+  color: #1e293b;
+  width: 100%;
+  max-width: 400px;
+  border-radius: 14px;
+  padding: 28px 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  border-top: 5px solid #1e3a8a;
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.login-logo h2 { font-size: 0.95rem; color: #1e293b; margin: 0; font-weight: 700; }
+.login-logo p { font-size: 0.78rem; color: #64748b; margin: 2px 0 0; }
+
+.login-form .form-group { margin-bottom: 14px; }
+.login-form label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+}
+.login-form input[type="text"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+.login-form input:focus { outline: none; border-color: #1e3a8a; background: #ffffff; }
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  cursor: pointer;
+}
+
+.login-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+  border: 1px solid #fecaca;
+}
+
+.btn-block { width: 100%; padding: 11px; font-size: 0.95rem; font-weight: 600; }
+
+/* --- 2. MODAL TERPADU & FORM BERANTAI --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
+}
+.modal-backdrop.hidden { display: none !important; }
+.modal-backdrop:not(.hidden),
+.modal-backdrop.open { display: flex !important; }
+
+.modal-box, .modal-card {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65);
+}
+.modal-box.modal-lg, .modal-card.modal-lg { max-width: 720px; }
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.act-tab {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.act-tab.active {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.form-row { display: flex; flex-direction: column; gap: 6px; }
+.form-row label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.form-row input, .form-row select { width: 100%; padding: 9px 11px; font-size: 0.86rem; }
+
+.sumber-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.total-ambil-badge {
+  background: rgba(59, 130, 246, 0.2);
+  border: 1px solid #3b82f6;
+  color: #93c5fd;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sumber-scroll-box {
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sumber-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+.sumber-item-card.has-qty {
+  border-color: #3b82f6;
+  background: rgba(30, 58, 138, 0.25);
+}
+
+.sumber-item-info { display: flex; flex-direction: column; gap: 4px; }
+.sumber-item-top { display: flex; align-items: center; gap: 8px; }
+.sumber-item-name { font-weight: 800; font-size: 0.92rem; color: #f8fafc; }
+.sumber-item-avail { font-size: 0.76rem; color: var(--muted); }
+
+.sumber-item-controls { display: flex; align-items: center; gap: 8px; }
+.sumber-item-controls input[type="number"] {
+  width: 90px;
+  text-align: right;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.quick-qty-row { display: flex; gap: 6px; margin-top: 4px; }
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-history-icon {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 36px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.45) !important;
+  background: rgba(15, 23, 42, 0.8) !important;
+  color: #93c5fd !important;
+  font-size: 1.2rem !important;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.btn-history-icon i {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.btn-history-icon:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+  transform: scale(1.06);
+}
+
+
+/* --- 3. PESAN GLOBAL TERPADU (VERSION 9.7 - FLUID 3-COLUMN FLEX) --- */
+#loadingTabelMelayang {
+  position: fixed !important;
+  top: 50%;
+  left: var(--posisi-pesan-x, 50%) !important;
+  transform: translate(-50%, -50%) scale(0.9) !important;
+  background: rgba(15, 23, 42, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #ffffff;
+  padding: 16px 24px !important;
+  border-radius: 14px;
+  box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.8);
+  z-index: 999990 !important;
+  font-weight: 600;
+  font-size: 14.5px;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+  min-width: 340px;
+  max-width: min(620px, 92vw);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+
+#loadingTabelMelayang.aktif {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+
+.pesan-kolom-kiri {
+  overflow: visible !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  width: 44px !important;
+}
+
+.pesan-kolom-tengah {
+  flex-grow: 1 !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  font-size: 14.5px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.pesan-kolom-kanan {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-shrink: 0 !important;
+}
+
+.pesan-grup-tombol {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.btn-pesan {
+  padding: 7px 16px !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+.btn-pesan:hover { transform: translateY(-1.5px); }
+.btn-pesan:active { transform: translateY(0) scale(0.96); }
+
+.btn-pesan-yes { background-color: #28a745 !important; color: white !important; }
+.btn-pesan-no { background-color: #dc3545 !important; color: white !important; }
+.btn-pesan-cancel { background-color: #6c757d !important; color: white !important; }
+
+.icon-neon-svg {
+  width: 40px !important;
+  height: 40px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+.icon-svg-error { color: #ef4444 !important; }
+.icon-svg-kosong { color: #3b82f6 !important; }
+
+.custom-spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid rgba(255, 221, 0, 0.25);
+  border-top-color: #ffdd00;
+  border-radius: 50%;
+  animation: spinPesan 0.8s linear infinite;
+}
+@keyframes spinPesan { to { transform: rotate(360deg); } }
+
+.success-icon-custom { position: relative; width: 38px; height: 38px; }
+.success-icon-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3px solid #28a745;
+  box-sizing: border-box;
+}
+.success-icon-check {
+  position: absolute;
+  left: 13px;
+  top: 7px;
+  width: 9px;
+  height: 17px;
+  border: solid #28a745;
+  border-width: 0 3.5px 3.5px 0;
+  transform: rotate(45deg);
+}
+
+#loadingTabelMelayang.warna-loading { border: 1px solid rgba(255, 221, 0, 0.35) !important; box-shadow: 0px 0px 25px rgba(255, 221, 0, 0.15), 0px 20px 50px rgba(0, 0, 0, 0.75) !important; }
+#loadingTabelMelayang.warna-error   { border: 1px solid rgba(220, 53, 69, 0.45) !important; box-shadow: 0px 0px 25px rgba(220, 53, 69, 0.22), 0px 20px 50px rgba(0, 0, 0, 0.75) !important; }
+#loadingTabelMelayang.warna-kosong  { border: 1px solid rgba(59, 130, 246, 0.4) !important; box-shadow: 0px 0px 25px rgba(59, 130, 246, 0.18), 0px 20px 50px rgba(0, 0, 0, 0.75) !important; }
+#loadingTabelMelayang.warna-sukses  { border: 1px solid rgba(40, 167, 69, 0.45) !important; box-shadow: 0px 0px 25px rgba(40, 167, 69, 0.22), 0px 20px 50px rgba(0, 0, 0, 0.75) !important; }
+
+/* ==========================================================================
+   RESPONSIF MODAL & NOTIFIKASI UNTUK SMARTPHONE (<= 640px)
+   ========================================================================== */
+@media (max-width: 640px) {
+  .modal-backdrop {
+    padding: 10px;
+    align-items: flex-end; /* Modal muncul rapi dari bawah/tengah layar HP */
+  }
+
+  .modal-box,
+  .modal-card,
+  .modal-box.modal-lg,
+  .modal-card.modal-lg {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 14px;
+  }
+
+  .modal-header {
+    padding: 12px 14px;
+  }
+
+  .modal-body {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .sumber-item-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .sumber-item-controls {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .sumber-item-controls input[type="number"] {
+    flex: 1;
+    width: auto;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .modal-footer .btn {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  #loadingTabelMelayang {
+    min-width: 0 !important;
+    width: 92vw !important;
+    padding: 14px 16px !important;
+    gap: 12px !important;
+  }
+}

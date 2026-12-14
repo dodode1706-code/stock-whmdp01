@@ -1,0 +1,1101 @@
+/* ==========================================================================
+   FILE 1: STYLE.CSS — TEMA UTAMA, TOPBAR, DENAH YARD, TABEL & RESPONSIF HP
+   ========================================================================== */
+:root {
+  --bg: #0f172a;
+  --panel: #1e293b;
+  --panel-alt: #162033;
+  --border: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --andalas: #38bdf8;
+  --dynamic: #f43f5e;
+  --padang: #10b981;
+  --chipping: #f59e0b;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --- 1. TOPBAR & USER BADGE --- */
+.topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 3px;
+}
+
+.brand h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.summary-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sum-pill {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-badge-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.user-pill {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* --- 2. TOMBOL UMUM --- */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { background: rgba(255, 255, 255, 0.06); }
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: 0.15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #64748b;
+}
+
+.btn-danger-soft {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 8px;
+  padding: 6px 11px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.btn-danger-soft:hover { background: #ef4444; color: #ffffff; }
+
+.btn-mini {
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-accent { background: #0284c7; color: #fff; }
+.btn-accent:hover { background: #0369a1; }
+
+.btn-chip {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.btn-chip.active {
+  border-color: #3b82f6 !important;
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93c5fd !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.45);
+  font-weight: 600;
+}
+
+.btn-chip:hover { border-color: var(--primary); color: #93c5fd; }
+
+.btn-warning {
+  background: #f59e0b;
+  color: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-warning:hover:not(:disabled) { background: #d97706; color: #ffffff; }
+
+.btn-danger {
+  background: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-danger:hover:not(:disabled) { background: #dc2626; }
+
+
+/* MAIN SPLIT GRID (PC 2 KOLOM, HP 1 KOLOM) */
+.main-grid {
+  display: grid;
+  grid-template-columns: 800px 1fr;
+  gap: 16px;
+  padding: 16px 20px;
+  flex: 1;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-width: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.panel-header h2 { font-size: 1rem; }
+.panel-desc, .hint { font-size: 0.78rem; color: var(--muted); }
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+.dot-andalas { background: var(--andalas); }
+.dot-dynamic { background: var(--dynamic); }
+.dot-padang { background: var(--padang); }
+.dot-chipping { background: var(--chipping); }
+
+.switcher-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.switcher-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.slot-counter { color: #93c5fd; font-weight: 700; }
+
+.ekor-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ekor-pill {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ekor-pill.active {
+  border-color: var(--primary);
+  background: rgba(59, 130, 246, 0.18);
+  color: #fff;
+}
+
+.zone-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-top: 14px;
+  margin-bottom: 8px;
+}
+
+.ekor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.unit-card {
+  background: var(--panel-alt);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+}
+
+.unit-card:hover {
+  border-top-color: var(--primary);
+  border-right-color: var(--primary);
+  border-bottom-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.unit-card.type-Andalas,
+.unit-card.type-Andalas:hover { border-left: 6px solid var(--andalas); }
+.unit-card.type-Dynamic,
+.unit-card.type-Dynamic:hover { border-left: 6px solid var(--dynamic); }
+.unit-card.type-Padang,
+.unit-card.type-Padang:hover { border-left: 6px solid var(--padang); }
+.unit-card.empty { opacity: 0.65; border-style: dashed; }
+
+
+.unit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.unit-code { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.4px; }
+
+.kepala-badge {
+  background: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.unit-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 12px;
+}
+
+.type-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.badge-Andalas { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+.badge-Dynamic { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
+.badge-Padang { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+.badge-Chipping { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+.badge-Kosong { background: rgba(148, 163, 184, 0.15); color: var(--muted); }
+
+.qty-circle {
+  background: #dc2626;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+  white-space: nowrap;
+}
+.unit-card.empty .qty-circle {
+  background: #334155;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.bottom-zones {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.zone-block {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.zone-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.badge-muted {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.truk-biasa-list { display: flex; flex-direction: column; gap: 8px; }
+.truk-item {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.truk-item:hover { border-color: var(--primary); }
+
+.chipping-card {
+  background: rgba(245, 158, 11, 0.08);
+  border: 2px dashed var(--chipping);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  flex: 1;
+}
+.chipping-card:hover { background: rgba(245, 158, 11, 0.14); }
+
+/* --- 4. PANEL KANAN: TAB, TOOLBAR, FILTER & TABEL LAPORAN --- */
+.tab-group {
+  display: flex;
+  background: var(--panel-alt);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--primary); color: #fff; }
+
+.row-action-toolbar { display: flex; align-items: center; gap: 8px; }
+.row-action-toolbar button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  user-select: none;
+}
+.toggle-wrap input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 36px;
+  height: 20px;
+  background: #334155;
+  border-radius: 999px;
+  position: relative;
+  transition: 0.2s;
+}
+
+.toggle-slider::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: 0.2s;
+}
+
+.toggle-wrap input:checked + .toggle-slider {
+  background: var(--primary);
+}
+
+.toggle-wrap input:checked + .toggle-slider::after {
+  left: 19px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  background: var(--panel-alt);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-group label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.filter-quick {
+  display: flex;
+  gap: 6px;
+}
+
+input,
+select {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 0.84rem;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.report-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+}
+
+.stat-box strong {
+  color: #93c5fd;
+  font-size: 0.95rem;
+}
+
+.table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--panel-alt);
+  color: var(--muted);
+  text-align: left;
+  padding: 10px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.data-table td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  vertical-align: middle;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.data-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Sorotan Baris Dipilih */
+#reportTableBody tr.selected-row,
+#reportTableBody tr.selected-row td {
+  background-color: #dbeafe !important;
+  color: #1e3a8a !important;
+  font-weight: 600;
+}
+
+#reportTableBody tr.selected-row td:first-child {
+  border-left: 4px solid #2563eb;
+}
+
+#reportTableBody tr.selected-row .badge-tx {
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+  border: 1px solid #1d4ed8 !important;
+}
+
+#reportTableBody tr.selected-row .sumber-chip {
+    background-color: transparent !important;
+    color: inherit !important;
+    border-color: transparent !important;
+}
+
+.sumber-chip {
+  display: inline-block;
+  background: var(--panel-alt);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  margin: 1px 2px;
+}
+
+.badge-tx {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-tx.out {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+
+.badge-tx.in {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.badge-tx.damage {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+/* ==========================================================================
+   PROPORSIONAL LEBAR KOLOM TABEL LAPORAN (NO. 2, 3 & 4)
+   ========================================================================== */
+.data-table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 960px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 9px 8px;
+}
+
+/* Kolom kecil & tanggal */
+.data-table .col-no {
+  width: 42px;
+  text-align: center;
+}
+
+.data-table .col-tgl {
+  width: 96px;
+  white-space: nowrap;
+}
+
+.data-table .col-tipe {
+  width: 64px;
+  white-space: nowrap;
+}
+
+/* NO. 2: Kolom No. Pol diperbesar sedikit & dilarang turun baris */
+.data-table .col-nopol {
+  width: 122px;
+  white-space: nowrap !important;
+}
+
+.data-table .col-toko {
+  width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* NO. 4B: Kolom Alamat diperbesar mengambil sisa ruang */
+.data-table .col-alamat {
+  width: auto;
+  min-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.data-table .col-type {
+  width: 82px;
+  white-space: nowrap;
+}
+
+.data-table .col-qty {
+  width: 86px;
+  white-space: nowrap;
+}
+
+/* NO. 3: Kolom Sumber Ekor diperkecil + ellipsis wajib */
+.data-table .col-sumber {
+  width: 135px;
+  max-width: 135px;
+  overflow: hidden;
+}
+
+.data-table .col-sumber .sumber-chip {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  box-sizing: border-box;
+}
+
+/* NO. 4A: Kolom Input By diperkecil */
+.data-table .col-input {
+  width: 88px;
+  max-width: 88px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* --- 5. RESPONSIVE MOBILE & PC LOCK --- */
+@media (min-width: 1200px) {
+  .topbar {
+    flex-wrap: nowrap;
+  }
+}
+
+/* Kunci tinggi layar utama khusus versi PC agar halaman tidak ikut ter-scroll */
+/* ==========================================================================
+   KUNCI FREEZE LAYOUT PC: TOP-BAR & DENAH DIAM, HANYA ISI TABEL YANG SCROLL
+   ========================================================================== */
+@media (min-width: 981px) {
+  html,
+  body {
+    height: 100vh !important;
+    max-height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .top-bar {
+    flex: 0 0 auto !important;
+  }
+
+  .main-grid {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .panel-yard {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+  }
+
+  .panel-report {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .panel-report > .panel-header,
+  .panel-report > .filter-bar,
+  .panel-report > .report-stats {
+    flex: 0 0 auto !important;
+  }
+
+  .table-wrap {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+  }
+
+  .data-table thead th {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+  }
+}
+
+/* Default: Sembunyikan switcher mobile di layar PC */
+.mobile-view-switcher {
+  display: none;
+}
+
+/* ==========================================================================
+   TAMPILAN SMARTPHONE & TABLET (<= 980px)
+   Window Utama: Area No. 3 (Header & Summary) + Area No. 1 (Denah Yard)
+   Tab Kedua   : Area No. 2 (Laporan & Mutasi)
+   ========================================================================== */
+@media (max-width: 980px) {
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 1. HEADER & AREA NO. 3 (RINGKASAN STOK + USER + TOMBOL AKSI) */
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .brand {
+    width: 100%;
+  }
+
+  .brand h1 {
+    font-size: 0.96rem;
+    line-height: 1.25;
+  }
+
+  .subtitle {
+    font-size: 0.72rem;
+  }
+
+  /* Area No. 3: Tampilkan semua pill stok rapi membungkus di Window Utama */
+  .summary-pills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    width: 100%;
+    overflow: visible;
+    flex-wrap: wrap;
+  }
+
+  /* Pill pertama (Total Good) melebar penuh di atas */
+  .summary-pills .sum-pill:first-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    background: rgba(59, 130, 246, 0.14);
+    border-color: rgba(59, 130, 246, 0.45);
+    font-size: 0.84rem;
+  }
+
+  .sum-pill {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    justify-content: flex-start;
+  }
+
+  /* Baris User & Tombol + Pembelian / Keluar */
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(51, 65, 85, 0.6);
+  }
+
+  #btnOpenKeluar {
+    flex: 1 1 auto;
+    text-align: center;
+    justify-content: center;
+    padding: 9px 12px;
+    font-size: 0.84rem;
+  }
+
+  /* Saat pindah ke Tab 2 (Laporan), sembunyikan Area No. 3 agar tabel lega */
+  body.mobile-tab-report .summary-pills,
+  body.mobile-tab-report .subtitle {
+    display: none !important;
+  }
+
+  /* 2. TOMBOL NAVIGASI TAB UTAMA HP */
+  .mobile-view-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+
+  .mobile-nav-btn {
+    background: var(--panel);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mobile-nav-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: #60a5fa;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  }
+
+  /* 3. MAIN GRID & PERPINDAHAN LAYAR TAB 1 VS TAB 2 */
+  .main-grid {
+    display: block;
+    padding: 12px 14px 24px;
+  }
+
+  .panel {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  /* Default HP (Tab 1 aktif): Tampilkan Area No. 1 (Denah), sembunyikan Area No. 2 */
+  body:not(.mobile-tab-report) .panel-yard {
+    display: block !important;
+  }
+  body:not(.mobile-tab-report) .panel-report {
+    display: none !important;
+  }
+
+  /* Jika Tab 2 aktif: Sembunyikan Area No. 1, tampilkan Area No. 2 (Laporan) */
+  body.mobile-tab-report .panel-yard {
+    display: none !important;
+  }
+  body.mobile-tab-report .panel-report {
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* 4. PENYESUAIAN AREA NO. 1 (DENAH YARD) */
+  .ekor-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .unit-card {
+    padding: 11px;
+    min-height: 108px;
+  }
+
+  .unit-code {
+    font-size: 0.95rem;
+  }
+
+  .qty-circle {
+    font-size: 0.82rem;
+    padding: 5px 9px;
+  }
+
+  /* 5. PENYESUAIAN AREA NO. 2 (TABEL LAPORAN & TOOLBAR) */
+  .tab-group {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tab-btn {
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    text-align: center;
+  }
+
+  .filter-bar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .filter-bar .btn-chip,
+  .filter-bar .btn-outline-light,
+  .filter-bar .btn {
+    padding: 6px 9px;
+    font-size: 0.75rem;
+  }
+
+  .toggle-wrap {
+    margin-left: 0 !important;
+    width: 100%;
+    padding-top: 4px;
+    border-top: 1px dashed rgba(51, 65, 85, 0.7);
+  }
+
+  /* Sub-bar Cari & Edit Arsip agar tidak terpotong di HP */
+  #barModeEditArsip,
+  #barModeCariArsip {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+
+  #barModeEditArsip .filter-group,
+  #barModeCariArsip .filter-group,
+  #barModeCariArsip select {
+    width: 100%;
+  }
+
+  #barModeCariArsip > div:last-child {
+    width: 100%;
+    margin-left: 0 !important;
+    justify-content: flex-end;
+  }
+
+  .report-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-box {
+    padding: 7px 10px;
+    font-size: 0.76rem;
+  }
+
+  .table-wrap {
+    max-height: 62vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Layar HP Kecil (<= 640px) */
+@media (max-width: 640px) {
+  .form-grid-3,
+  .form-grid-2,
+  .form-row-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Layar HP Sangat Ramping (<= 480px) */
+@media (max-width: 480px) {
+  .ekor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-zones {
+    grid-template-columns: 1fr;
+  }
+
+  .ekor-pill {
+    padding: 5px 8px;
+    font-size: 0.74rem;
+  }
+}

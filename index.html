@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitoring Stok Semen & Yard — PT Mitra Dunia Baru Perkasa</title>
+  <link rel="icon" type="image/png" href="./image/logo-mdp.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet"">
+  <link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/accessories.css" />
+
+</head>
+<body>
+
+  <!-- WINDOW / OVERLAY LOGIN -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="image/logo-mdp.png" alt="Logo MDP" class="brand-logo-img" />
+        <div>
+          <h2>PT. MITRA DUNIA BARU PERKASA</h2>
+          <p>Yard & Stock Control System</p>
+        </div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" placeholder="Contoh: ABDI" autocomplete="username" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="current-password" required />
+        </div>
+        <div class="login-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe" checked /> Ingat sesi di PC ini
+          </label>
+        </div>
+        <div id="loginErrorMsg" class="login-error hidden"></div>
+        <button type="submit" id="btnLoginSubmit" class="btn btn-primary btn-block">Masuk Sistem</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HEADER UTAMA -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="image/logo-mdp.png" alt="Logo MDP" class="brand-logo-img" />
+      <div>
+        <h1>Monitoring Stok Semen &amp; Yard</h1>
+        <p class="subtitle">PT Mitra Dunia Baru Perkasa • Visual Denah &amp; Laporan Pembelian</p>
+      </div>
+    </div>
+
+    <div class="summary-pills" id="summaryPills"></div>
+
+    <div class="topbar-actions">
+      <div id="userBadgeBox" class="user-badge-box hidden">
+        <span id="activeUserLabel" class="user-pill">👤 -</span>
+        <button type="button" id="btnLogout" class="btn-danger-soft" title="Keluar / Ganti User">Keluar</button>
+      </div>
+    <button type="button" class="btn btn-primary" id="btnOpenKeluar">+ Pembelian / Keluar</button>
+  </div>
+</header>
+
+    <!-- NAVIGASI TAB KHUSUS SMARTPHONE (OTOMATIS SEMBUNYI DI PC) -->
+    <nav class="mobile-view-switcher" id="mobileViewSwitcher">
+      <button type="button" class="mobile-nav-btn active" data-view="yard" id="btnMobileTabYard">
+        <i class="bi bi-grid-1x2-fill"></i> Denah &amp; Stok Yard
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="report" id="btnMobileTabReport">
+        <i class="bi bi-table"></i> Laporan &amp; Mutasi
+      </button>
+    </nav>
+
+    <!-- LAYOUT UTAMA SPLIT-SCREEN PC / TAB HP -->
+    <main class="main-grid" id="mainGridContainer">
+    <!-- KOLOM KIRI: DENAH VISUAL YARD -->
+    <section class="panel panel-yard">
+      <div class="panel-header" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <div>
+          <h2>Denah Visual Parkir &amp; Stok Yard</h2>
+          <p class="panel-desc">Klik kotak unit untuk stok masuk/rusak, atau ikon 🕒 untuk riwayat slot</p>
+        </div>
+        <button type="button" class="btn-outline-light" id="btnOpenHistoryAll" title="Lihat Kartu Stok Semua Slot">📋 Kartu Stok</button>
+      </div>
+
+      <!-- SWITCHER 10 EKOR (MAKSIMAL 4 SLOT AKTIF) -->
+      <div class="switcher-box">
+        <div class="switcher-header">
+          <span class="switcher-title">Pilih Maksimal 4 Ekor Tampil:</span>
+          <span class="slot-counter" id="slotCounter">4 / 4 Slot Aktif</span>
+        </div>
+        <div class="ekor-pills" id="ekorPills"></div>
+      </div>
+
+      <!-- ZONA A: GRID 2x2 (4 SLOT EKOR AKTIF) -->
+      <div class="zone-label">ZONA A — GANDENGAN / EKOR AKTIF (KLIK KOTAK UNTUK AKSI)</div>
+      <div class="ekor-grid" id="ekorGrid"></div>
+
+      <!-- ZONA B & C: TRUK BIASA & PALET CHIPPING -->
+      <div class="bottom-zones">
+        <div class="zone-block">
+          <div class="zone-label-row">
+            <span class="zone-label">ZONA B — TRUK BIASA / TRANSIT FLOOR</span>
+            <button type="button" class="btn-mini btn-accent" id="btnTambahTrukBiasa">+ Truk Biasa</button>
+          </div>
+          <div class="truk-biasa-list" id="trukBiasaList"></div>
+        </div>
+
+        <div class="zone-block">
+          <div class="zone-label-row">
+            <span class="zone-label">ZONA C — PALET SEMEN RUSAK</span>
+            <span class="badge-muted">Terpadu</span>
+          </div>
+          <div class="chipping-card" id="chippingCard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOLOM KANAN: TABEL LAPORAN PEMBELIAN & RIWAYAT MUTASI -->
+    <!-- KOLOM KANAN: TABEL LAPORAN PEMBELIAN & RIWAYAT MUTASI -->
+    <section class="panel panel-report">
+      <!-- BARIS 1: TAB NAVIGASI -->
+      <div class="panel-header" style="flex-wrap: wrap; gap: 8px; padding-bottom: 8px;">
+        <div class="tab-group">
+          <button type="button" class="tab-btn active" data-tab="pembelian" id="tabPembelian">Laporan Pembelian</button>
+          <button type="button" class="tab-btn" data-tab="masuk" id="tabMasuk">Masuk &amp; Rusak</button>
+          <button type="button" class="tab-btn" data-tab="semua" id="tabSemua">Semua Mutasi</button>
+        </div>
+        <span id="reportModeBadge" class="badge-muted" style="font-size: 18px;">LIVE</span>
+      </div>
+
+      <!-- BARIS 2: TOOLBAR DINAMIS -->
+      <div class="filter-bar" style="flex-wrap: wrap; gap: 6px; align-items: center;">
+        <button type="button" id="btnSyncServer" class="btn-outline-light" title="Sinkronisasi ke Google Sheets">Sync</button>
+        <button type="button" id="btnToggleCari" class="btn-chip" style="background:#0284c7; color:#fff; border:none;">Cari</button>
+        <button type="button" id="btnToggleEditArsip" class="btn-chip" style="background:#f59e0b; color:#0f172a; border:none; font-weight:700;">Edit Arsip</button>
+        <button type="button" id="btnArchiveDay" class="btn-outline-light" title="Arsipkan ke Stock_DDMMYY">Arsipkan</button>
+        <button type="button" class="btn btn-primary" id="btnCetakPdf" style="padding:6px 12px; font-size:0.78rem;">Cetak PDF</button>
+        <button type="button" class="btn btn-outline" id="btnExportExcel">Excel</button>
+
+        <div id="rowActionToolbar" class="row-action-toolbar">
+          <button type="button" id="btnToolbarEdit" class="btn-warning" disabled>Edit Baris</button>
+          <button type="button" id="btnToolbarDelete" class="btn-danger" disabled>Hapus Baris</button>
+        </div>
+
+        <label class="toggle-wrap" style="margin-left: auto;" title="Sembunyikan untuk Divisi Penjualan, Tampilkan untuk Divisi Logistik">
+          <input type="checkbox" id="toggleSumberEkor" checked />
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Kolom Sumber Ekor</span>
+        </label>
+      </div>
+
+      <!-- SUB-BAR 1: MODE EDIT ARSIP (1 KOTAK TANGGAL -> Edit_Master -> Stock_DDMMYY) -->
+      <div id="barModeEditArsip" class="filter-bar hidden" style="background:#1e293b; border:1px solid #f59e0b55; border-radius:8px; padding:8px 12px; margin-top:6px; gap:8px; align-items:flex-end;">
+        <div class="filter-group">
+          <label for="inpEditArsipDate" style="color:#fbbf24;">Pilih 1 Tanggal Arsip</label>
+          <div class="unified-datetime-picker">
+            <input type="text" id="inpEditArsipDate" class="form-control-custom text-date" placeholder="dd-mm-yyyy" />
+            <div class="right-picker-group-transparent">
+              <i id="iconCalEditArsip" class="bi bi-calendar4-event" title="Pilih Tanggal Arsip"></i>
+            </div>
+          </div>
+
+        </div>
+        <button type="button" id="btnLoadEditArsip" class="btn-chip" style="background:#f59e0b; color:#0f172a; border:none; font-weight:700;">Muat Arsip</button>
+        <button type="button" id="btnAddRowArsip" class="btn-chip hidden" style="background:#0284c7; color:#fff; border:none;">+ Baris</button>
+        <button type="button" id="btnSaveEditArsip" class="btn-chip hidden" style="background:#10b981; color:#0f172a; border:none; font-weight:700;">Simpan Edit_Master -> Drive</button>
+        <button type="button" id="btnCloseEditArsip" class="btn-chip" style="background:#475569; color:#fff; border:none; margin-left:auto;">Tutup</button>
+      </div>
+
+      <!-- SUB-BAR 2: MODE PENCARIAN RENTANG TANGGAL (2 KOTAK TANGGAL + TUTUP / SEARCH) -->
+      <div id="barModeCariArsip" class="filter-bar hidden" style="background:#1e293b; border:1px solid #38bdf855; border-radius:8px; padding:8px 12px; margin-top:6px; gap:8px; align-items:flex-end;">
+        <div class="filter-group">
+          <label for="filterDari">Tanggal Mulai</label>
+          <div class="unified-datetime-picker">
+            <input type="text" id="filterDari" class="form-control-custom text-date" placeholder="dd-mm-yyyy" />
+            <div class="right-picker-group-transparent">
+              <i id="iconCalFilterDari" class="bi bi-calendar4-event" title="Pilih Tanggal Mulai"></i>
+            </div>
+          </div>
+
+        </div>
+        <div class="filter-group">
+          <label for="filterSampai">Tanggal Selesai</label>
+          <div class="unified-datetime-picker">
+            <input type="text" id="filterSampai" class="form-control-custom text-date" placeholder="dd-mm-yyyy" />
+            <div class="right-picker-group-transparent">
+              <i id="iconCalFilterSampai" class="bi bi-calendar4-event" title="Pilih Tanggal Selesai"></i>
+            </div>
+          </div>
+
+        </div>
+        <div class="filter-group">
+          <label for="filterType">Type Semen</label>
+          <select id="filterType">
+            <option value="ALL">Semua Type</option>
+            <option value="Andalas">Andalas</option>
+            <option value="Dynamic">Dynamic</option>
+            <option value="Padang">Padang</option>
+            <option value="Chipping">Chipping</option>
+          </select>
+        </div>
+        <div style="display:flex; gap:6px; margin-left:auto;">
+          <button type="button" id="btnCloseCariArsip" class="btn-chip" style="background:#475569; color:#fff; border:none;">Tutup</button>
+          <button type="button" id="btnExecuteCariArsip" class="btn-chip" style="background:#0284c7; color:#fff; border:none; font-weight:700;">Search</button>
+        </div>
+      </div>
+
+      <!-- RINGKASAN LAPORAN -->
+      <div class="report-stats" id="reportStats"></div>
+
+      <!-- TABEL DATA -->
+      <div class="table-wrap">
+        <table class="data-table" id="reportTable">
+          <thead id="reportTableHead"></thead>
+          <tbody id="reportTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- DATALIST MASTER TOKO -->
+  <datalist id="masterTokoDatalist"></datalist>
+
+  <!-- MODAL 1: AKSI UNIT (STOK MASUK / MUTASI RUSAK / SET KEPALA TRUK) -->
+  <div class="modal-backdrop hidden" id="modalUnit">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalUnitTitle">Unit AK-001</h3>
+          <p class="modal-sub" id="modalUnitSub">Status & Stok Saat Ini</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalUnit">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-row" id="kepalaTrukGroup">
+          <label for="selectKepalaTruk">Kepala Truk Penarik (Opsional)</label>
+          <select id="selectKepalaTruk">
+            <option value="Standby">-- Lepas / Parkir di Yard --</option>
+            <option value="B 9876 UIZ">B 9876 UIZ</option>
+            <option value="BK 8721 CQ">BK 8721 CQ</option>
+            <option value="E 9086 HG">E 9086 HG</option>
+          </select>
+        </div>
+
+        <div class="action-tabs" id="unitActionTabs">
+          <button type="button" class="act-tab active" data-act="IN">+ Stok Masuk (IN)</button>
+          <button type="button" class="act-tab" data-act="DAMAGE">! Mutasi Rusak (Chipping)</button>
+        </div>
+
+        <form id="formUnitAction" class="modal-body" style="padding:0;">
+          <input type="hidden" id="unitActionMode" value="IN" />
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="unitTanggal">Tanggal Transaksi</label>
+              <div class="unified-datetime-picker">
+                <input type="text" id="unitTanggal" class="form-control-custom text-date" placeholder="dd-mm-yyyy" required />
+                <div class="right-picker-group-transparent">
+                  <i id="iconCalUnit" class="bi bi-calendar4-event" title="Pilih Tanggal"></i>
+                </div>
+              </div>
+
+            </div>
+            <div class="form-row" id="unitTypeGroup">
+              <label for="unitTypeSemen">Type Semen</label>
+              <select id="unitTypeSemen">
+                <option value="Andalas">Andalas</option>
+                <option value="Dynamic">Dynamic</option>
+                <option value="Padang">Padang</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="unitQty">Jumlah Zak</label>
+            <input type="number" id="unitQty" class="input-qty-lg" min="1" placeholder="Masukkan jumlah zak..." required />
+            <div class="quick-qty-row" id="quickQtyChips">
+              <button type="button" class="btn-chip" data-qty="800">800 zak</button>
+              <button type="button" class="btn-chip" data-qty="1000">1.000 zak</button>
+              <button type="button" class="btn-chip" data-qty="1250">1.250 zak</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="unitCatatan">Keterangan / Sumber</label>
+            <input type="text" id="unitCatatan" placeholder="Contoh: Masuk dari pabrik / Terkena hujan / Retur toko" />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" data-close="modalUnit">Batal</button>
+            <button type="submit" class="btn btn-primary" id="btnSubmitUnit">Simpan Transaksi</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PEMBELIAN / MUTASI KELUAR BERANTAI & EDIT TRANSAKSI -->
+  <div class="modal-backdrop hidden" id="modalKeluar">
+    <div class="modal-box modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalKeluarTitle">Input Pembelian / Mutasi Keluar</h3>
+          <p class="modal-sub">Dapat mengambil gabungan dari beberapa ekor/truk sekaligus</p>
+        </div>
+        <button class="modal-close" data-close="modalKeluar">&times;</button>
+      </div>
+
+      <form id="formKeluar" class="modal-body">
+        <input type="hidden" id="editTxId" value="" />
+
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="keluarTanggal">Tanggal Transaksi</label>
+            <div class="unified-datetime-picker">
+              <input type="text" id="keluarTanggal" class="form-control-custom text-date" placeholder="dd-mm-yyyy" required />
+              <div class="right-picker-group-transparent">
+                <i id="iconCalKeluar" class="bi bi-calendar4-event" title="Pilih Tanggal"></i>
+              </div>
+            </div>
+
+          </div>
+          <div class="form-row">
+            <label for="keluarToko">Nama Toko Tujuan</label>
+            <input type="text" id="keluarToko" placeholder="Contoh: TB. Jaya Makmur" required />
+          </div>
+          <div class="form-row">
+            <label for="keluarNopol">No. Pol Pengangkut</label>
+            <input type="text" id="keluarNopol" placeholder="Contoh: BK 8721 CQ" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="keluarAlamat">Alamat Pengiriman</label>
+          <input type="text" id="keluarAlamat" placeholder="Contoh: Jl. Gatot Subroto No. 45, Medan" required />
+        </div>
+
+        <div class="sumber-header">
+          <span>Pilih Sumber Stok &amp; Jumlah Zak yang Diambil:</span>
+          <span class="total-ambil-badge" id="totalAmbilBadge">Total Diambil: 0 zak</span>
+        </div>
+
+        <div class="sumber-list" id="sumberList">
+          <!-- Daftar sumber ekor, truk biasa & chipping dirender via JS -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalKeluar">Batal</button>
+          <button type="submit" class="btn btn-primary" id="btnSubmitKeluar">Simpan Pembelian</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- MODAL 4: EDIT TRANSAKSI TERPILIH -->
+  <div id="modalEdit" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalEditTitle">Edit Transaksi</h3>
+          <p class="modal-subtitle">Dapat mengubah sumber pengambilan gabungan beberapa ekor/truk sekaligus</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalEdit" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formEdit">
+        <input type="hidden" id="editTxId" />
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editTanggal">Tanggal Transaksi</label>
+              <div class="unified-datetime-picker">
+                <input type="text" id="editTanggal" class="form-control-custom text-date" placeholder="dd-mm-yyyy" required />
+                <div class="right-picker-group-transparent">
+                  <i id="iconCalEdit" class="bi bi-calendar4-event" title="Pilih Tanggal"></i>
+                </div>
+              </div>
+
+            </div>
+            <div class="form-group" id="editGroupToko">
+              <label for="editToko">Nama Toko Tujuan</label>
+              <input type="text" id="editToko" list="masterTokoDatalist" />
+            </div>
+            <div class="form-group">
+              <label for="editNoPol">No. Pol Pengangkut</label>
+              <input type="text" id="editNoPol" required />
+            </div>
+          </div>
+
+          <div class="form-group" id="editGroupAlamat">
+            <label for="editAlamat">Alamat Pengiriman</label>
+            <input type="text" id="editAlamat" />
+          </div>
+
+          <div class="form-group" id="editGroupSingleQty" style="display:none;">
+            <label for="editSingleQty">Kuantitas (Zak)</label>
+            <input type="number" id="editSingleQty" min="1" />
+          </div>
+
+          <div class="form-group" id="editGroupSumber">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <label style="margin:0;">Pilih Sumber Stok &amp; Jumlah Zak yang Diambil:</label>
+              <span id="editTotalBadge" class="pill" style="background:rgba(59,130,246,0.2); border-color:#3b82f6; color:#93c5fd;">Total Diambil: 0 zak</span>
+            </div>
+            <div id="editSumberList" class="sumber-list"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalEdit">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- MODAL EDIT MUTASI STOK MASUK / TRUK BIASA / RUSAK (#modalEditBasic) -->
+  <div id="modalEditBasic" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalEditBasicTitle">Edit Mutasi</h3>
+          <p class="modal-subtitle">Ubah tanggal, No. Pol, atau kuantitas — saldo stok yard otomatis menyesuaikan</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modalEditBasic" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formEditBasic">
+        <div class="modal-body">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="editBasicTanggal">Tanggal Transaksi</label>
+              <div class="unified-datetime-picker">
+                <input type="text" id="editBasicTanggal" class="form-control-custom text-date" placeholder="dd-mm-yyyy" required />
+                <div class="right-picker-group-transparent">
+                  <i id="iconCalEditBasic" class="bi bi-calendar4-event" title="Pilih Tanggal"></i>
+                </div>
+              </div>
+
+            </div>
+            <div class="form-group">
+              <label for="editBasicNoPol">No. Pol Truk / Unit</label>
+              <input type="text" id="editBasicNoPol" placeholder="Contoh: BK 8271 CQ" required />
+            </div>
+          </div>
+          <div class="form-group" id="groupEditBasicSemen">
+            <label for="editBasicSemen">Type Semen</label>
+            <select id="editBasicSemen" class="form-control">
+              <option value="Andalas">Andalas</option>
+              <option value="Dynamic">Dynamic</option>
+              <option value="Padang">Padang</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editBasicQty">Kuantitas (Zak)</label>
+            <input type="number" id="editBasicQty" min="1" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="modalEditBasic">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- KONTAINER MODAL DINAMIS (TEMPLATE_MODUL) -->
+  <div id="modalDynamic" class="modal-backdrop hidden"></div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script>
+    (function () {
+      var s = document.createElement("script");
+      s.src = "https://" + "cdn.jsdelivr.net" + "/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js";
+      document.head.appendChild(s);
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/inputmask@5.0.8/dist/inputmask.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cetak.js"></script>
+</body>
+</html>
